@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jira Scrum Board - Website Quản Lý Học Tập (Nhóm 7)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-box">J</div>
+      <div>
+        <h1>Website Quản Lý Học Tập</h1>
+        <span class="subtitle">Nhóm 7 • Lớp NMCNPM_CT5 • GVHD: Ngô Minh Anh Thư</span>
+      </div>
+    </div>
+    <div class="sprint-box">
+      <div class="sprint-header">
+        <span class="badge-sprint">Sprint 1 (2 tuần)</span>
+        <span class="sprint-goal">Goal: Hoàn thiện luồng đăng nhập &amp; danh sách môn học có dữ liệu mẫu</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-info">
+          <span>Tiến độ hoàn thành Sprint (Done)</span>
+          <strong id="progress-text">0% (0/0)</strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <div class="filters">
+      <div class="filter-group">
+        <label for="filter-member">Thành viên:</label>
+        <select id="filter-member">
+          <option value="ALL">Tất cả (4 thành viên)</option>
+          <option value="A">Thành viên A (Frontend)</option>
+          <option value="B">Thành viên B (Backend)</option>
+          <option value="C">Thành viên C (DB &amp; Test)</option>
+          <option value="D">Thành viên D (PM / PO)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-label">Nhãn mảng:</label>
+        <select id="filter-label">
+          <option value="ALL">Tất cả nhãn</option>
+          <option value="FE">FE (Frontend)</option>
+          <option value="BE">BE (Backend)</option>
+          <option value="DB">DB (Database)</option>
+          <option value="Test">Test (Kiểm thử)</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-secondary" id="btn-reset-filter">Đặt lại lọc</button>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" id="btn-reset-demo">Khôi phục dữ liệu mẫu</button>
+      <button type="button" class="btn btn-primary" id="btn-open-modal">+ Tạo công việc mới</button>
+    </div>
+  </section>
+
+  <main class="board" id="kanban-board">
+    <div class="column" data-status="Backlog">
+      <div class="col-header">
+        <span class="col-title">BACKLOG</span>
+        <span class="col-count" id="count-Backlog">0</span>
+      </div>
+      <div class="col-body" id="col-Backlog"></div>
+    </div>
+
+    <div class="column" data-status="To Do">
+      <div class="col-header">
+        <span class="col-title">TO DO</span>
+        <span class="col-count" id="count-To Do">0</span>
+      </div>
+      <div class="col-body" id="col-To Do"></div>
+    </div>
+
+    <div class="column" data-status="Doing">
+      <div class="col-header">
+        <span class="col-title">DOING</span>
+        <span class="col-count" id="count-Doing">0</span>
+      </div>
+      <div class="col-body" id="col-Doing"></div>
+    </div>
+
+    <div class="column" data-status="Review">
+      <div class="col-header">
+        <span class="col-title">REVIEW</span>
+        <span class="col-count" id="count-Review">0</span>
+      </div>
+      <div class="col-body" id="col-Review"></div>
+    </div>
+
+    <div class="column" data-status="Done">
+      <div class="col-header">
+        <span class="col-title">DONE</span>
+        <span class="col-count" id="count-Done">0</span>
+      </div>
+      <div class="col-body" id="col-Done"></div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="task-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Tạo thẻ công việc mới (Jira Issue)</h2>
+        <button type="button" class="close-btn" id="btn-close-modal">&times;</button>
+      </div>
+      <form id="task-form">
+        <div class="form-group">
+          <label for="task-title">Tên công việc *</label>
+          <input type="text" id="task-title" required placeholder="VD: Xây dựng API lấy chi tiết môn học">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-label">Nhãn mảng *</label>
+            <select id="task-label">
+              <option value="FE">FE (Frontend)</option>
+              <option value="BE">BE (Backend)</option>
+              <option value="DB">DB (Database)</option>
+              <option value="Test">Test (Kiểm thử)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="task-member">Người phụ trách *</label>
+            <select id="task-member">
+              <option value="A">Thành viên A (Frontend)</option>
+              <option value="B">Thành viên B (Backend)</option>
+              <option value="C">Thành viên C (DB &amp; Test)</option>
+              <option value="D">Thành viên D (PM / PO)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-priority">Độ ưu tiên *</label>
+            <select id="task-priority">
+              <option value="High">High (Cao)</option>
+              <option value="Medium" selected>Medium (Trung bình)</option>
+              <option value="Low">Low (Thấp)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="task-sprint">Milestone *</label>
+            <select id="task-sprint">
+              <option value="Sprint 1" selected>Sprint 1</option>
+              <option value="Sprint 2">Sprint 2</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-status">Cột trạng thái khởi tạo *</label>
+            <select id="task-status">
+              <option value="Backlog">Backlog</option>
+              <option value="To Do" selected>To Do</option>
+              <option value="Doing">Doing</option>
+              <option value="Review">Review</option>
+              <option value="Done">Done</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="task-deadline">Deadline *</label>
+            <input type="date" id="task-deadline" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu công việc</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
